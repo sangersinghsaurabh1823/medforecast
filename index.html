@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MedForecast – AI Medical Supply Forecasting</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; }
+    header { background: #0b5ed7; color: white; padding: 20px; text-align: center; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+    .container { padding: 40px; }
+    .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    button { background: #0b5ed7; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    input { width: 100%; padding: 10px; margin: 10px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 20px; }
+    footer { text-align: center; padding: 15px; background: #e9ecef; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>MedForecast</h1>
+  <p>AI-Powered Medical Supply Demand Forecasting Platform</p>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#login">Login</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>About the Platform</h2>
+    <p>MedForecast helps hospitals and healthcare providers forecast medical supply demand using AI-driven analytics to reduce shortages, minimize waste, and improve inventory planning.</p>
+  </div>
+
+  <div class="card" id="login">
+    <h2>Admin Login</h2>
+    <input type="email" id="email" placeholder="Email" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <p id="error" style="color:red"></p>
+  </div>
+
+  <div class="card" id="dashboard" style="display:none">
+    <h2>Dashboard</h2>
+    <div class="grid">
+      <div class="card"><h3>Predicted Demand</h3><p>↑ 18% next month</p></div>
+      <div class="card"><h3>Low Stock Alerts</h3><p>Gloves, Syringes</p></div>
+      <div class="card"><h3>Inventory Status</h3><p>Optimal</p></div>
+    </div>
+    <div class="card">
+      <h3>AI Forecast Summary</h3>
+      <p>The AI model predicts an increased demand for critical medical supplies due to seasonal trends and historical usage patterns.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 MedForecast | Internship Prototype (MVP)</p>
+</footer>
+
+<script>
+  function login() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    if(email === 'admin@demo.com' && password === 'demo123'){
+      document.getElementById('dashboard').style.display = 'block';
+      document.getElementById('error').innerText = '';
+      window.location.hash = 'dashboard';
+    } else {
+      document.getElementById('error').innerText = 'Invalid credentials';
+    }
+  }
+</script>
+
+</body>
+</html>
